@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>실시간 신청 대시보드 | 코카콜라 코리아 임직원 가족 운동회</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .sub-hero {
+      padding: 46px 0 84px;
+    }
+    .sub-hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* Live Hero Cumulative Counter Panel */
+    .live-counter-banner {
+      background: var(--ink-charcoal);
+      color: var(--surface-white);
+      border-top: 5px solid var(--brand-red);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      background: rgba(207, 52, 43, 0.24);
+      border: 1px solid var(--brand-red);
+      color: var(--tint-rose);
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin-bottom: 12px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ff4d42;
+      animation: livePulse 1.4s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+    .counter-big-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .counter-big-num {
+      font-family: var(--font-display);
+      font-size: clamp(52px, 6.5vw, 78px);
+      line-height: 1;
+      color: var(--surface-white);
+      letter-spacing: -0.03em;
+    }
+    .counter-big-unit {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--brand-red);
+    }
+    .counter-sub-text {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: rgba(255, 254, 255, 0.78);
+    }
+    .counter-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .counter-mini-card {
+      background: rgba(255, 254, 255, 0.07);
+      border: 1px solid rgba(255, 254, 255, 0.14);
+      border-left: 4px solid var(--brand-red);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .counter-mini-card span {
+      display: block;
+      font-size: 12px;
+      color: rgba(255, 254, 255, 0.68);
+      margin-bottom: 4px;
+    }
+    .counter-mini-card strong {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--surface-white);
+    }
+
+    .toolbar-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      background: var(--surface-blush);
+      border: 1px solid var(--border-neutral);
+      border-left: 4px solid var(--brand-red);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+    }
+
+    .charts-2grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-bottom: 28px;
+      align-items: stretch;
+    }
+    .chart-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-neutral);
+      border-top: 4px solid var(--brand-red);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-card.charcoal-top {
+      border-top-color: var(--ink-charcoal);
+    }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .chart-head h3 {
+      font-family: var(--font-display);
+      font-size: 18px;
+      margin: 0 0 4px;
+    }
+    .chart-head p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Age Vertical Bar Chart */
+    .vbar-chart {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      align-items: end;
+      height: 250px;
+      padding: 18px 8px 8px;
+      border-bottom: 2px solid var(--ink-charcoal);
+      background: linear-gradient(to top, transparent 24%, var(--border-neutral) 25%, transparent 25.5%, transparent 49%, var(--border-neutral) 50%, transparent 50.5%, transparent 74%, var(--border-neutral) 75%, transparent 75.5%);
+      margin-bottom: 10px;
+    }
+    .vbar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .vbar-num {
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: var(--ink-charcoal);
+    }
+    .vbar-bar {
+      width: 100%;
+      max-width: 48px;
+      border-radius: 3px 3px 0 0;
+      transition: height 0.35s ease;
+      min-height: 4px;
+    }
+    .vbar-labels {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-charcoal);
+    }
+    .vbar-labels span small {
+      display: block;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    /* Cumulative Trend SVG Chart */
+    .trend-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 250px;
+    }
+    .empty-state-box {
+      border: 1px dashed var(--border-neutral);
+      background: var(--surface-blush);
+      border-radius: var(--radius-md);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Capacity Progress Strip */
+    .cap-strip {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-neutral);
+    }
+    .cap-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .cap-track {
+      height: 14px;
+      background: var(--surface-blush);
+      border: 1px solid var(--border-neutral);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .cap-fill {
+      height: 100%;
+      background: var(--brand-red);
+      transition: width 0.35s ease;
+    }
+
+    @media (max-width: 960px) {
+      .live-counter-banner,
+      .charts-2grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .vbar-chart, .vbar-labels {
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-mark">
+        <span class="brand-badge">COCA-COLA KOREA</span>
+        <span class="brand-title">임직원 가족 운동회</span>
+      </a>
+      <nav class="nav-links" aria-label="페이지 이동">
+        <a href="./index.html">인트로 · 브리핑</a>
+        <a href="./apply.html">신청하기</a>
+        <a href="./dashboard.html" class="active">신청 대시보드</a>
+        <a href="./directions.html">오시는 길</a>
+      </nav>
+      <div class="header-cta-group">
+        <a href="./apply.html" class="btn btn-red" style="padding: 8px 14px;">신청하기</a>
+        <a href="./directions.html" class="btn btn-charcoal" style="padding: 8px 14px;">오시는 길</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub Hero -->
+  <section class="hero sub-hero">
+    <div class="hero-edge-tab" aria-hidden="true"></div>
+    <div class="sub-hero-inner">
+      <div>
+        <span class="hero-kicker">REAL-TIME CUMULATIVE DASHBOARD</span>
+        <h1 class="hero-title" style="font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 10px;">실시간 신청자 누적 대시보드</h1>
+        <p class="hero-subtitle" style="margin-bottom: 0;">
+          [신청하기] 페이지에서 실시간으로 접수되는 신청자들의 총 누적 인원수 카운터와 연령대별 분포 그래프를 즉시 반영합니다.
+        </p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="./apply.html" class="btn btn-white">+ 실시간 신청하러 가기</a>
+        <a href="./index.html" class="btn btn-outline-white">← 인트로 돌아가기</a>
+      </div>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,48 C320,124 640,-8 1040,56 C1220,85 1350,74 1440,52 L1440,120 L0,120 Z" fill="#FFFEFF" />
+    </svg>
+  </section>
+
+  <div class="dual-bar" aria-hidden="true">
+    <div class="dual-bar-red"></div>
+    <div class="dual-bar-charcoal"></div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <section class="section">
+    <div class="section-edge-tab" aria-hidden="true"></div>
+    <div class="container">
+      <!-- Live Hero Cumulative Counter -->
+      <div class="live-counter-banner">
+        <div>
+          <div class="live-badge">
+            <span class="live-dot"></span>
+            LIVE · 실시간 누적 카운터 (다른 탭에서 신청 시 자동 갱신)
+          </div>
+          <div style="font-size: 14px; color: rgba(255,254,255,0.72); margin-bottom: 6px;">실시간 신청 총 누적 인원수</div>
+          <div class="counter-big-wrap">
+            <span class="counter-big-num" id="liveTotalCounter">0</span>
+            <span class="counter-big-unit">명</span>
+          </div>
+          <p class="counter-sub-text" id="liveCounterStatus">
+            실시간 신청 대기 중 · [신청하기]에서 접수하거나 아래 테스트 버튼으로 누적 카운터를 확인해 보세요.
+          </p>
+        </div>
+
+        <div class="counter-mini-grid">
+          <div class="counter-mini-card">
+            <span>실시간 접수 건수</span>
+            <strong id="miniGroupCount">0건</strong>
+          </div>
+          <div class="counter-mini-card">
+            <span>임직원 본인</span>
+            <strong id="miniEmpCount">0명</strong>
+          </div>
+          <div class="counter-mini-card">
+            <span>동반 성인 가족</span>
+            <strong id="miniAdultCount">0명</strong>
+          </div>
+          <div class="counter-mini-card">
+            <span>동반 아동 (만 12세 이하)</span>
+            <strong id="miniChildCount" style="color: #ff8a84;">0명</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="toolbar-strip">
+        <div style="font-size: 13.5px; color: var(--ink-charcoal);">
+          <strong>실시간 동기화 안내:</strong> <a href="./apply.html" style="color: var(--brand-red); font-weight: 700;">[신청하기]</a> 페이지에서 제출하면 이 대시보드의 누적 카운터와 그래프가 자동으로 업데이트됩니다.
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-red" id="simOneBtn" style="padding: 7px 13px; font-size: 12.5px;">+ 실시간 신청 1건 테스트</button>
+          <button type="button" class="btn btn-charcoal" id="exportCsvBtn" style="padding: 7px 13px; font-size: 12.5px;">CSV 내보내기</button>
+          <button type="button" class="btn btn-outline-dark" id="resetLiveBtn" style="padding: 7px 13px; font-size: 12.5px;">누적 초기화</button>
+        </div>
+      </div>
+
+      <!-- Main Graphs: Real-Time Age Group Chart + Cumulative Growth Graph -->
+      <div class="charts-2grid">
+        <!-- Chart 1: Real-Time Age Group Distribution -->
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <h3>실시간 신청자 연령대별 분포 그래프</h3>
+              <p>실시간으로 접수된 모든 참가자(본인 + 동반 가족)의 연령대별 누적 인원수</p>
+            </div>
+            <span class="tag tag-red" id="avgAgeTag">평균 연령 -</span>
+          </div>
+
+          <div class="vbar-chart" id="ageBarChart"></div>
+          <div class="vbar-labels" id="ageBarLabels"></div>
+        </div>
+
+        <!-- Chart 2: Cumulative Headcount Growth Chart -->
+        <div class="chart-card charcoal-top">
+          <div class="chart-head">
+            <div>
+              <h3>접수 회차별 총 누적 인원수 추이</h3>
+              <p>실시간 신청이 들어올 때마다 총 누적 인원수가 증가하는 추이 그래프</p>
+            </div>
+            <span class="tag tag-dark">누적 추이</span>
+          </div>
+
+          <div class="trend-wrap" id="cumulativeTrendWrap"></div>
+
+          <div class="cap-strip">
+            <div class="cap-head">
+              <span>목표 정원 대비 실시간 누적률 (목표 180명 / 실내 최대 200명)</span>
+              <span id="capPercentText">0.0%</span>
+            </div>
+            <div class="cap-track">
+              <div class="cap-fill" id="capFillBar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-Time Applicant Feed Table -->
+      <div class="panel">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+          <h3 style="font-family: var(--font-display); font-size: 18px; margin: 0;">
+            실시간 신청 접수 로그
+            <span class="tag tag-red" id="liveLogCount" style="margin-left: 8px;">0건</span>
+          </h3>
+          <a href="./apply.html" class="btn btn-red" style="padding: 7px 14px; font-size: 13px;">+ 새 신청서 작성</a>
+        </div>
+        <div class="editorial-table-wrap">
+          <table class="editorial-table">
+            <thead>
+              <tr>
+                <th>누적 순번</th>
+                <th>이름</th>
+                <th>부서</th>
+                <th>참여인원</th>
+                <th>참여인원의 나이</th>
+                <th>접수 시점 누적 총원</th>
+                <th>접수 시각</th>
+              </tr>
+            </thead>
+            <tbody id="liveLogBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family: var(--font-display); color: var(--surface-white);">코카콜라 코리아 임직원 가족 운동회 — 실시간 신청자 대시보드</strong>
+        <div style="margin-top: 4px;">브라우저 로컬 스토리지 실시간 동기화 기반 · [신청하기] 페이지 제출 즉시 카운터와 연령대 그래프가 갱신됩니다.</div>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <a href="./index.html" class="btn btn-outline-white" style="padding: 7px 14px; font-size: 12.5px;">메인 브리핑</a>
+        <a href="./apply.html" class="btn btn-red" style="padding: 7px 14px; font-size: 12.5px;">신청하기</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'cocacola_sportsday_applications_v1';
+      let displayedTotal = 0;
+
+      const AGE_BUCKETS = [
+        { key: '0-6', label: '유아', sub: '0~6세', color: '#D58D8C' },
+        { key: '7-12', label: '초등·아동', sub: '7~12세', color: '#CF342B' },
+        { key: '13-19', label: '청소년', sub: '13~19세', color: '#9F3932' },
+        { key: '20-29', label: '20대', sub: '20~29세', color: '#272222' },
+        { key: '30-39', label: '30대', sub: '30~39세', color: '#CF342B' },
+        { key: '40-49', label: '40대', sub: '40~49세', color: '#272222' },
+        { key: '50+', label: '50대+', sub: '50세 이상', color: '#A38C8B' },
+      ];
+
+      const DEMO_POOL = [
+        { name: '김코카', dept: '마케팅본부', ages: [36, 34, 8, 5] },
+        { name: '이제로', dept: '영업본부', ages: [29, 28] },
+        { name: '박스프라이트', dept: 'IT·디지털혁신팀', ages: [42, 40, 12] },
+        { name: '최환타', dept: '인사·총무팀', ages: [32] },
+        { name: '정미닛', dept: 'SCM·물류팀', ages: [47, 45, 16, 11] },
+        { name: '한조지아', dept: '품질·생산관리팀', ages: [53, 51, 24] },
+        { name: '오파워에이드', dept: '재무·회계팀', ages: [38, 37, 7] },
+      ];
+      let demoCursor = 0;
+
+      function bucketForAge(age) {
+        if (age <= 6) return '0-6';
+        if (age <= 12) return '7-12';
+        if (age <= 19) return '13-19';
+        if (age <= 29) return '20-29';
+        if (age <= 39) return '30-39';
+        if (age <= 49) return '40-49';
+        return '50+';
+      }
+
+      function loadApps() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        } catch {
+          return [];
+        }
+      }
+
+      function animateCounter(target) {
+        const el = document.getElementById('liveTotalCounter');
+        const start = displayedTotal;
+        const diff = target - start;
+        if (diff === 0) {
+          el.textContent = String(target);
+          return;
+        }
+        const steps = 18;
+        let step = 0;
+        const timer = setInterval(() => {
+          step++;
+          const val = Math.round(start + (diff * step) / steps);
+          el.textContent = String(val);
+          if (step >= steps) {
+            clearInterval(timer);
+            displayedTotal = target;
+            el.textContent = String(target);
+          }
+        }, 20);
+      }
+
+      function renderTrendSvg(chronologicalPoints) {
+        const wrap = document.getElementById('cumulativeTrendWrap');
+        if (!chronologicalPoints.length) {
+          wrap.innerHTML = `
+            <div class="empty-state-box">
+              아직 실시간 접수된 신청자가 없습니다.<br />
+              <strong>[+ 실시간 신청 1건 테스트]</strong>를 누르거나 <strong>[신청하기]</strong>에서 접수하면<br />
+              누적 인원수 증가 그래프가 실시간으로 그려집니다.
+            </div>
+          `;
+          return;
+        }
+
+        const W = 460;
+        const H = 220;
+        const padL = 42;
+        const padR = 22;
+        const padT = 24;
+        const padB = 34;
+        const maxVal = Math.max(10, chronologicalPoints[chronologicalPoints.length - 1].cum);
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const pts = chronologicalPoints.map((pt, idx) => {
+          const x = chronologicalPoints.length === 1
+            ? padL + plotW / 2
+            : padL + (idx / (chronologicalPoints.length - 1)) * plotW;
+          const y = padT + plotH - (pt.cum / maxVal) * plotH;
+          return { ...pt, x, y };
+        });
+
+        const polyline = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const areaPath = `M ${pts[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} ` +
+          pts.map((p) => `L ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ') +
+          ` L ${pts[pts.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+        const dots = pts.map((p) => `
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5" fill="#CF342B" stroke="#FFFEFF" stroke-width="2" />
+          <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#272222">${p.cum}명</text>
+          <text x="${p.x.toFixed(1)}" y="${(H - 12).toFixed(1)}" text-anchor="middle" font-size="10.5" fill="#A38C8B">#${p.order}</text>
+        `).join('');
+
+        wrap.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" width="100%" aria-label="실시간 누적 인원수 추이 그래프">
+            <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#E5E0DF" stroke-dasharray="4 4" />
+            <line x1="${padL}" y1="${padT + plotH / 2}" x2="${W - padR}" y2="${padT + plotH / 2}" stroke="#E5E0DF" stroke-dasharray="4 4" />
+            <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#272222" stroke-width="2" />
+            <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" font-size="10.5" fill="#A38C8B">${maxVal}</text>
+            <text x="${padL - 8}" y="${padT + plotH / 2 + 4}" text-anchor="end" font-size="10.5" fill="#A38C8B">${Math.round(maxVal / 2)}</text>
+            <text x="${padL - 8}" y="${padT + plotH + 4}" text-anchor="end" font-size="10.5" fill="#A38C8B">0</text>
+            <path d="${areaPath}" fill="rgba(207, 52, 43, 0.14)" />
+            <polyline points="${polyline}" fill="none" stroke="#CF342B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+            ${dots}
+          </svg>
+        `;
+      }
+
+      function render() {
+        const appsNewestFirst = loadApps();
+        const appsChrono = [...appsNewestFirst].reverse();
+
+        const ageCounts = { '0-6': 0, '7-12': 0, '13-19': 0, '20-29': 0, '30-39': 0, '40-49': 0, '50+': 0 };
+        let emp = 0;
+        let adult = 0;
+        let child = 0;
+        let ageSum = 0;
+        let runningTotal = 0;
+
+        const trendPoints = appsChrono.map((app, i) => {
+          const ages = Array.isArray(app.ages) ? app.ages : [];
+          ages.forEach((a, idx) => {
+            const num = Number(a) || 0;
+            ageSum += num;
+            ageCounts[bucketForAge(num)]++;
+            if (idx === 0) emp++;
+            else if (num > 0 && num <= 12) child++;
+            else adult++;
+          });
+          runningTotal += ages.length;
+          return {
+            order: i + 1,
+            name: app.name,
+            dept: app.dept,
+            count: ages.length,
+            ages,
+            cum: runningTotal,
+            time: app.time,
+          };
+        });
+
+        const total = runningTotal;
+
+        // Live counter & mini stats
+        animateCounter(total);
+        document.getElementById('miniGroupCount').textContent = `${appsChrono.length}건`;
+        document.getElementById('miniEmpCount').textContent = `${emp}명`;
+        document.getElementById('miniAdultCount').textContent = `${adult}명`;
+        document.getElementById('miniChildCount').textContent = `${child}명`;
+        document.getElementById('liveCounterStatus').textContent = total > 0
+          ? `최근 접수: ${appsNewestFirst[0].name} (${appsNewestFirst[0].dept}, +${appsNewestFirst[0].count}명) · ${appsNewestFirst[0].time}`
+          : '실시간 신청 대기 중 · [신청하기]에서 접수하거나 아래 테스트 버튼으로 누적 카운터를 확인해 보세요.';
+
+        document.getElementById('avgAgeTag').textContent = total > 0
+          ? `평균 ${(ageSum / total).toFixed(1)}세`
+          : '평균 연령 -';
+
+        // Age bar chart
+        const maxAge = Math.max(1, ...AGE_BUCKETS.map((b) => ageCounts[b.key]));
+        document.getElementById('ageBarChart').innerHTML = AGE_BUCKETS.map((b) => {
+          const val = ageCounts[b.key];
+          const hPct = val > 0 ? Math.max(8, (val / maxAge) * 86) : 2;
+          return `
+            <div class="vbar-col" title="${b.label} (${b.sub}): ${val}명">
+              <div class="vbar-num">${val}명</div>
+              <div class="vbar-bar" style="height:${hPct}%; background:${val > 0 ? b.color : '#E5E0DF'};"></div>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('ageBarLabels').innerHTML = AGE_BUCKETS.map((b) => {
+          const val = ageCounts[b.key];
+          const pct = total ? ((val / total) * 100).toFixed(0) : 0;
+          return `<span>${b.label}<small>${b.sub} · ${pct}%</small></span>`;
+        }).join('');
+
+        // Cumulative Trend SVG
+        renderTrendSvg(trendPoints);
+
+        // Capacity bar
+        const pct180 = (total / 180) * 100;
+        document.getElementById('capPercentText').textContent = `${total} / 180명 (${pct180.toFixed(1)}%)`;
+        document.getElementById('capFillBar').style.width = `${Math.min(100, pct180).toFixed(1)}%`;
+
+        // Live log table (newest first)
+        document.getElementById('liveLogCount').textContent = `${trendPoints.length}건`;
+        const tbody = document.getElementById('liveLogBody');
+        if (!trendPoints.length) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:24px;">아직 실시간 접수된 내역이 없습니다. [신청하기] 또는 [+ 실시간 신청 1건 테스트]를 눌러 확인해 보세요.</td></tr>';
+        } else {
+          tbody.innerHTML = [...trendPoints]
+            .reverse()
+            .map(
+              (row) => `
+                <tr>
+                  <td><span class="tag tag-dark">#${row.order}</span></td>
+                  <td><strong>${row.name}</strong></td>
+                  <td>${row.dept}</td>
+                  <td><span class="tag tag-rose">+${row.count}명</span></td>
+                  <td>${row.ages.map((a) => `${a}세`).join(', ')}</td>
+                  <td><strong style="color:var(--brand-red);">누적 ${row.cum}명</strong></td>
+                  <td style="color:var(--text-muted); font-size:12.5px;">${row.time}</td>
+                </tr>
+              `
+            )
+            .join('');
+        }
+      }
+
+      // Live cross-tab sync when apply.html submits
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY) render();
+      });
+
+      // Simulate 1 real-time registration
+      document.getElementById('simOneBtn').addEventListener('click', () => {
+        const sample = DEMO_POOL[demoCursor % DEMO_POOL.length];
+        demoCursor++;
+        const current = loadApps();
+        current.unshift({
+          name: sample.name,
+          dept: sample.dept,
+          count: sample.ages.length,
+          ages: sample.ages,
+          time: new Date().toLocaleString('ko-KR'),
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+        render();
+      });
+
+      // Reset live data
+      document.getElementById('resetLiveBtn').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        displayedTotal = 0;
+        render();
+      });
+
+      // Export CSV
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const apps = loadApps();
+        const rows = [
+          ['이름', '부서', '참여인원', '참여인원의 나이', '접수시각'],
+          ...apps.map((a) => [a.name, a.dept, a.count, (a.ages || []).join('/'), a.time]),
+        ];
+        const csv = '\uFEFF' + rows.map((r) => r.join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = '코카콜라_실시간_신청자_누적현황.csv';
+        link.click();
+        URL.revokeObjectURL(url);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
