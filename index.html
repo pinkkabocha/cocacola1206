@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>코카콜라 코리아 임직원 가족 운동회 | 인터랙티브 대시보드</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-badge">COCA-COLA KOREA</span>
+        <span class="brand-title">임직원 가족 운동회 브리핑</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 섹션">
+        <a href="#simulator">예산·인원 시뮬레이터</a>
+        <a href="#venue-ops">장소·운영 타임라인</a>
+        <a href="#deliverables">산출물·교차검수</a>
+        <a href="#media">모션 영상 · PDF</a>
+      </nav>
+      <div class="header-cta-group">
+        <a href="./apply.html" class="btn btn-red" style="padding: 8px 14px;">신청하기</a>
+        <a href="./directions.html" class="btn btn-charcoal" style="padding: 8px 14px;">오시는 길</a>
+        <a href="./assets/summary.pdf" download="코카콜라_가족운동회_요약.pdf" class="btn btn-outline-dark" style="padding: 8px 13px;">
+          요약 PDF
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Wave Cover -->
+  <section id="top" class="hero">
+    <div class="hero-edge-tab" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div>
+        <span class="hero-kicker">ANTIGRAVITY WORKSHOP · 2027-05-15 (가상 일정)</span>
+        <h1 class="hero-title">코카콜라 코리아<br />임직원 가족 운동회</h1>
+        <p class="hero-subtitle">
+          원본 실습 자료 6종 교차 검증부터 A안 리버사이드 체육센터 선정, 160명 최초 예산안,
+          돌발 미션(180명 증원 · 절약형 기념품 · 2회차 식사 분산)까지 한 화면에서 탐색하는 인터랙티브 웹 대시보드입니다.
+        </p>
+        <div class="hero-actions">
+          <a href="./apply.html" class="btn btn-white">
+            신청하기
+          </a>
+          <a href="./directions.html" class="btn btn-charcoal">
+            오시는 길 (10초 소개영상)
+          </a>
+          <a href="./assets/summary.pdf" download="코카콜라_가족운동회_요약.pdf" class="btn btn-outline-white">
+            요약 PDF 다운로드
+          </a>
+          <button type="button" class="btn btn-outline-white" id="openIntroPopupBtn">
+            안내 포스터 팝업
+          </button>
+          <a href="#media" class="btn btn-outline-white" id="heroPlayBtn" style="display:none;">
+            모션 그래픽 영상 재생
+          </a>
+        </div>
+        <div class="hero-meta">
+          교육용 가상 자료 안내 · 2027년 5월 15일(토) 09:30~14:00 · 예산 한도 7,500,000원 (부가세·예비비 포함)
+        </div>
+      </div>
+
+      <div class="hero-kpi-panel">
+        <div class="hero-mode-bar">
+          <span class="hero-mode-label">SCENARIO SNAPSHOT</span>
+          <div class="mode-pill-group" role="tablist" aria-label="시나리오 선택">
+            <button class="mode-pill" data-hero-mode="160" role="tab" aria-selected="false">1차 160명</button>
+            <button class="mode-pill active" data-hero-mode="180" role="tab" aria-selected="true">최종 180명</button>
+          </div>
+        </div>
+        <div class="hero-kpi-grid">
+          <div class="hero-kpi-card wide">
+            <div class="kpi-label" id="heroBudgetLabel">최종 변경안 예비비 포함 총예산</div>
+            <div class="kpi-value" id="heroBudgetValue">7,460,000원</div>
+            <div class="kpi-delta" id="heroBudgetDelta">예산 한도 750만 원 대비 잔액 40,000원 · 절약형 기념품(3,000원) 적용</div>
+          </div>
+          <div class="hero-kpi-card">
+            <div class="kpi-label">총 참석 인원</div>
+            <div class="kpi-value" id="heroPeopleValue">180명</div>
+            <div class="kpi-delta" id="heroPeopleDelta">임직원 100 · 성인 33 · 아동 47</div>
+          </div>
+          <div class="hero-kpi-card">
+            <div class="kpi-label">식사 좌석 운영</div>
+            <div class="kpi-value" id="heroMealValue">2회차 분산</div>
+            <div class="kpi-delta" id="heroMealDelta">회차당 90명 (좌석 170석 기준)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,48 C320,124 640,-8 1040,56 C1220,85 1350,74 1440,52 L1440,120 L0,120 Z" fill="#FFFEFF" />
+    </svg>
+  </section>
+
+  <div class="dual-bar" aria-hidden="true">
+    <div class="dual-bar-red"></div>
+    <div class="dual-bar-charcoal"></div>
+  </div>
+
+  <!-- Section 1: Interactive Budget & Capacity Simulator -->
+  <section id="simulator" class="section">
+    <div class="section-edge-tab" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">01 · INTERACTIVE BUDGET SIMULATOR</div>
+          <h2 class="section-title">인원 · 장소 · 기념품 실시간 예산 시뮬레이터</h2>
+          <p class="section-desc">실습 4개 시나리오를 원클릭으로 비교하거나 인원·장소·기념품을 직접 조절해 예산 한도(750만 원)와 좌석 여유를 검증하세요.</p>
+        </div>
+        <div class="tab-group" id="presetGroup">
+          <button class="tab-btn" data-preset="base160">1차 160명 (기본형)</button>
+          <button class="tab-btn" data-preset="test161">검수 161명 (아동+1)</button>
+          <button class="tab-btn" data-preset="over180">돌발 180명 (초과)</button>
+          <button class="tab-btn active" data-preset="final180">최종 180명 (절약형)</button>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <!-- Left Controls -->
+        <div class="panel">
+          <h3 class="panel-title">
+            <span>참석 인원 및 조건 설정</span>
+            <span class="tag tag-red" id="simTotalPeopleTag">총 180명</span>
+          </h3>
+
+          <div class="control-group">
+            <div class="control-row">
+              <label for="empRange">임직원 인원</label>
+              <span class="control-val" id="empVal">100명</span>
+            </div>
+            <input type="range" id="empRange" min="60" max="140" step="1" value="100" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-row">
+              <label for="adultRange">성인 가족</label>
+              <span class="control-val" id="adultVal">33명</span>
+            </div>
+            <input type="range" id="adultRange" min="0" max="80" step="1" value="33" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-row">
+              <label for="childRange">아동 가족</label>
+              <span class="control-val" id="childVal">47명</span>
+            </div>
+            <input type="range" id="childRange" min="0" max="80" step="1" value="47" />
+          </div>
+
+          <div class="control-group">
+            <div class="control-row"><span>장소 후보 선택</span></div>
+            <div class="radio-grid" id="venueChoiceGroup">
+              <button type="button" class="choice-btn active" data-venue="A">
+                <strong>A안 리버사이드</strong>
+                <span>대관 120만 · 실내 200</span>
+              </button>
+              <button type="button" class="choice-btn" data-venue="B">
+                <strong>B안 그린필드</strong>
+                <span>대관 90만 · 실내 120</span>
+              </button>
+              <button type="button" class="choice-btn" data-venue="C">
+                <strong>C안 하모니홀</strong>
+                <span>대관 190만 · 실내 240</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-bottom: 0;">
+            <div class="control-row"><span>기념품 단가 옵션</span></div>
+            <div class="radio-grid two" id="giftChoiceGroup">
+              <button type="button" class="choice-btn" data-gift="5000">
+                <strong>기본형 기념품</strong>
+                <span>인당 5,000원 (1차 기준)</span>
+              </button>
+              <button type="button" class="choice-btn active" data-gift="3000">
+                <strong>절약형 기념품</strong>
+                <span>인당 3,000원 (변경안 대안)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Live Calculation -->
+        <div class="panel panel-charcoal-top">
+          <h3 class="panel-title">
+            <span>실시간 예산 · 수용 판정 결과</span>
+            <span class="tag tag-dark" id="simPerPersonTag">인당 22,000원</span>
+          </h3>
+
+          <div class="verdict-grid">
+            <div class="verdict-box ok" id="budgetVerdictBox">
+              <div class="verdict-label">예비비 포함 총액</div>
+              <div class="verdict-num" id="simTotalCost">7,460,000원</div>
+              <div class="verdict-sub" id="simBudgetDiff">잔액 40,000원 (충족)</div>
+            </div>
+            <div class="verdict-box ok" id="rainVerdictBox">
+              <div class="verdict-label">우천 실내 수용</div>
+              <div class="verdict-num" id="simRainStatus">가능</div>
+              <div class="verdict-sub" id="simRainDetail">정원 200명 (+20명 여유)</div>
+            </div>
+            <div class="verdict-box warn" id="seatVerdictBox">
+              <div class="verdict-label">동시 식사 좌석</div>
+              <div class="verdict-num" id="simSeatStatus">2회차 권장</div>
+              <div class="verdict-sub" id="simSeatDetail">170석 기준 -10석 부족</div>
+            </div>
+          </div>
+
+          <div class="gauge-wrap">
+            <div class="gauge-head">
+              <span>예산 한도 집행률 (한도 7,500,000원)</span>
+              <span id="gaugePercent">99.5%</span>
+            </div>
+            <div class="gauge-track">
+              <div class="gauge-fill" id="gaugeFill" style="width: 99.5%;"></div>
+            </div>
+          </div>
+
+          <div class="bar-list" id="costBreakdownBars"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Venue Comparison & 4-Team Operations -->
+  <section id="venue-ops" class="section section-blush">
+    <div class="section-edge-tab left" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">02 · VENUE &amp; FIELD OPERATIONS</div>
+          <h2 class="section-title">장소 후보 비교 및 4개 팀 순환 운영 타임라인</h2>
+          <p class="section-desc">우천 시 실내 수용과 예산 한도를 동시에 만족하는 A안 선정 근거와 4개 팀 순환·2회차 점심 운영안입니다.</p>
+        </div>
+        <div class="tab-group" id="opsModeGroup">
+          <button class="tab-btn" data-ops-mode="160">1차 160명 (팀당 40명)</button>
+          <button class="tab-btn active" data-ops-mode="180">최종 180명 (팀당 45명 · 2회차)</button>
+        </div>
+      </div>
+
+      <div class="venue-grid">
+        <article class="venue-card recommended">
+          <div class="venue-top">
+            <span class="tag tag-red">A안 · 최종 선정</span>
+            <span style="font-size: 12.5px; color: var(--text-muted);">역 도보 12분</span>
+          </div>
+          <h3 class="venue-name">리버사이드 체육센터</h3>
+          <div class="venue-stats">
+            <div><span>실외 / 실내 수용</span><strong>250명 / 200명</strong></div>
+            <div><span>동시 식사 좌석</span><strong>170석</strong></div>
+            <div><span>대관비 (고정)</span><strong>1,200,000원</strong></div>
+            <div><span>180명 우천 판정</span><strong style="color: var(--brand-red);">전원 수용 가능</strong></div>
+          </div>
+          <p class="venue-verdict">우천 시 동일 시설 실내 체육관(200명)으로 즉시 전환 가능하며, 180명 기준 절약형 기념품 적용 시 예산(746만 원) 충족.</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-red apply-venue-btn" data-apply-venue="A" style="flex: 1;">시뮬레이터 적용</button>
+            <a href="./directions.html" class="btn btn-charcoal" style="flex: 1;">오시는 길 · 10초 영상</a>
+          </div>
+        </article>
+
+        <article class="venue-card">
+          <div class="venue-top">
+            <span class="tag tag-dark">B안 · 우천 부적합</span>
+            <span style="font-size: 12.5px; color: var(--text-muted);">역 도보 20분</span>
+          </div>
+          <h3 class="venue-name">그린필드 운동장</h3>
+          <div class="venue-stats">
+            <div><span>실외 / 실내 수용</span><strong>300명 / 120명</strong></div>
+            <div><span>동시 식사 좌석</span><strong>120석</strong></div>
+            <div><span>대관비 (고정)</span><strong>900,000원</strong></div>
+            <div><span>180명 우천 판정</span><strong style="color: var(--brand-red);">60명 부족 (불가)</strong></div>
+          </div>
+          <p class="venue-verdict">대관비는 가장 저렴하나 우천 시 실내 수용 인원이 120명에 불과해 필수 조건(우천 시 전원 실내 진행)을 충족하지 못함.</p>
+          <button type="button" class="btn btn-outline-dark apply-venue-btn" data-apply-venue="B">시뮬레이터에 B안 적용</button>
+        </article>
+
+        <article class="venue-card">
+          <div class="venue-top">
+            <span class="tag tag-dark">C안 · 예산 초과</span>
+            <span style="font-size: 12.5px; color: var(--text-muted);">역 도보 8분</span>
+          </div>
+          <h3 class="venue-name">하모니 스포츠홀</h3>
+          <div class="venue-stats">
+            <div><span>실외 / 실내 수용</span><strong>0명 / 240명</strong></div>
+            <div><span>동시 식사 좌석</span><strong>200석</strong></div>
+            <div><span>대관비 (고정)</span><strong>1,900,000원</strong></div>
+            <div><span>160명 기준 예산</span><strong style="color: var(--brand-red);">804만 (+54만 초과)</strong></div>
+          </div>
+          <p class="venue-verdict">실내 전용으로 우천 대응과 식사 좌석(200석)은 여유로우나 대관비 190만 원으로 총예산 한도(750만 원)를 초과함.</p>
+          <button type="button" class="btn btn-outline-dark apply-venue-btn" data-apply-venue="C">시뮬레이터에 C안 적용</button>
+        </article>
+      </div>
+
+      <!-- Team Rotation & Schedule Table -->
+      <div class="team-chips" id="teamFilterChips">
+        <button class="team-chip active" data-team="all">전체 일정 보기</button>
+        <button class="team-chip" data-team="1">1팀 동선 (1회차 점심)</button>
+        <button class="team-chip" data-team="2">2팀 동선 (1회차 점심)</button>
+        <button class="team-chip" data-team="3">3팀 동선 (2회차 점심)</button>
+        <button class="team-chip" data-team="4">4팀 동선 (2회차 점심)</button>
+      </div>
+
+      <div class="editorial-table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th>시간대</th>
+              <th>프로그램</th>
+              <th>운영 조건 및 팀별 안내</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Deliverables Gallery & 5-Point Cross Verification -->
+  <section id="deliverables" class="section">
+    <div class="section-edge-tab" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">03 · DELIVERABLES &amp; CROSS-CHECK</div>
+          <h2 class="section-title">160명 vs 180명 포스터·현수막 비교 및 5대 교차 검수</h2>
+          <p class="section-desc">실제 제작된 직원 안내 포스터와 현장 현수막의 변경 전후를 클릭해 확대 비교하고, 슬라이드 12 교차 검수 체크리스트를 점검하세요.</p>
+        </div>
+      </div>
+
+      <div class="showcase-split">
+        <!-- Left Red Panel: 5-Point Checklist -->
+        <div class="showcase-red-panel">
+          <div>
+            <span class="tag tag-dark" style="margin-bottom: 10px;">SLIDE 12 · VERIFICATION</span>
+            <h3>5대 교차 검수 체크리스트</h3>
+            <p id="checkProgressText">5개 중 5개 항목 검수 완료 (100%)</p>
+          </div>
+
+          <div class="checklist" id="verificationChecklist">
+            <label class="check-item">
+              <input type="checkbox" checked />
+              <div>
+                <strong>1. 최신 산출물 총 180명 일치</strong>
+                <span>예산표 · 보고서 · PPTX · 운영표 · 포스터 최신 본문 모두 180명 반영</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" checked />
+              <div>
+                <strong>2. 절약형 기념품(3,000원) 및 746만 원 일치</strong>
+                <span>예산 한도 750만 원 대비 잔액 40,000원 수치 파일 간 일치</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" checked />
+              <div>
+                <strong>3. A안 실내 수용(200명 ≥ 180명) 확인</strong>
+                <span>우천 시 리버사이드 체육센터 실내 전환 조건 유효성 유지</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" checked />
+              <div>
+                <strong>4. 점심 2회차 분산(90명×2) 일치</strong>
+                <span>1회차(1·2팀 11:40~12:15) / 2회차(3·4팀 12:25~13:00) 일치</span>
+              </div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" checked />
+              <div>
+                <strong>5. 직원 공지 금지 항목 준수</strong>
+                <span>포스터·현수막 내 업체 견적·총예산 미포함 및 임의 URL 미생성</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right White Panel: Before / After Poster & Banner Gallery -->
+        <div class="showcase-gallery">
+          <div class="gallery-head">
+            <div>
+              <strong style="font-family: var(--font-display); font-size: 18px;">포스터 · 현장 현수막 시안 비교</strong>
+              <div style="font-size: 13px; color: var(--text-muted);" id="galleryCaption">
+                최종 변경안 (180명) — 점심 2회차 배정 안내 반영 (클릭 시 확대)
+              </div>
+            </div>
+            <div class="tab-group" id="galleryModeGroup">
+              <button class="tab-btn" data-gallery-mode="160">1차안 (160명)</button>
+              <button class="tab-btn active" data-gallery-mode="180">변경안 (180명)</button>
+            </div>
+          </div>
+
+          <div class="gallery-cards">
+            <div class="asset-card" data-lightbox="poster">
+              <div class="asset-thumb">
+                <img id="posterImg" src="./assets/poster_180.png" alt="직원 안내 포스터" />
+              </div>
+              <div class="asset-meta">
+                <strong id="posterTitle">직원 안내 포스터 (변경안 · 180명)</strong>
+                <span id="posterSub">준비물 · 우천 실내 전환 · 점심 2회차 안내 포함</span>
+              </div>
+            </div>
+
+            <div class="asset-card" data-lightbox="banner">
+              <div class="asset-thumb">
+                <img id="bannerImg" src="./assets/banner_180.png" alt="현장 안내 현수막" />
+              </div>
+              <div class="asset-meta">
+                <strong id="bannerTitle">현장 안내 현수막 (변경안 · 180명)</strong>
+                <span id="bannerSub">브랜드 타이틀 · 일시 · 리버사이드 체육센터 표기</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="background: var(--surface-blush); border: 1px solid var(--border-neutral); border-left: 4px solid var(--brand-red); padding: 14px 16px; border-radius: 4px; font-size: 13.5px;">
+            <strong>핵심 변경 포인트:</strong> 1차안(160명)에서 단일 회차였던 점심 안내가 180명 변경안에서 <strong>2회차 분산 배정</strong>으로 업데이트되었으며, 내부 예산·견적 금액과 임의 신청 URL은 철저히 배제되었습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="dual-bar" aria-hidden="true">
+    <div class="dual-bar-red"></div>
+    <div class="dual-bar-charcoal"></div>
+  </div>
+
+  <!-- Section 4: Motion Graphic Video & Summary PDF Hub -->
+  <section id="media" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">04 · MOTION GRAPHIC &amp; SUMMARY PDF</div>
+          <h2 class="section-title">안티그래비티 입문 모션 영상 및 요약 PDF 다운로드</h2>
+          <p class="section-desc">가족 운동회 본편 모션 그래픽과 리버사이드 체육센터 10초 소개 모션영상을 선택 재생하고, 요약 PDF를 다운로드하세요.</p>
+        </div>
+        <div class="tab-group" id="videoSwitchGroup">
+          <button type="button" class="tab-btn active" data-video-key="main">가족 운동회 모션그래픽</button>
+          <button type="button" class="tab-btn" data-video-key="venue">리버사이드 체육센터 (10초)</button>
+        </div>
+      </div>
+
+      <div class="media-split">
+        <!-- Video Player -->
+        <div class="video-shell">
+          <video id="motionVideo" controls preload="metadata" poster="./assets/intro_cover.png">
+            <source src="./assets/motion.mp4" type="video/mp4" />
+            브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+          </video>
+          <div class="video-controls-bar">
+            <div class="video-caption" id="videoCaptionText">
+              <strong>안티그래비티_입문_가족운동회_모션그래픽.mp4</strong> · 16:9 HD
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-red" id="togglePlayBtn" style="padding: 6px 14px; font-size: 12.5px;">재생 / 일시정지</button>
+              <div class="speed-group" aria-label="재생 속도">
+                <button type="button" class="speed-btn" data-speed="0.75">0.75x</button>
+                <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+                <button type="button" class="speed-btn" data-speed="1.25">1.25x</button>
+                <button type="button" class="speed-btn" data-speed="1.5">1.5x</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PDF Download Hub -->
+        <div class="pdf-hub-card">
+          <div>
+            <span class="tag tag-red">DESIGN.MD APPLIED PDF</span>
+            <h3>코카콜라 가족 운동회<br />종합 요약 리포트</h3>
+            <p style="font-size: 13.5px; color: #564d4d; margin: 0 0 16px;">
+              원본 6개 파일 분석, A·B·C안 장소 비교, 160명→180명 예산·좌석 조정, 4팀 순환표 및 5대 교차 검수 결과를 A4 2쪽 분량으로 압축했습니다.
+            </p>
+            <ul class="pdf-spec-list">
+              <li><span>파일명</span><strong>코카콜라_가족운동회_요약.pdf</strong></li>
+              <li><span>저장 위치</span><strong>코카콜라 폴더 · web/assets</strong></li>
+              <li><span>구성</span><strong>A4 2페이지 · Design.md 적용</strong></li>
+              <li><span>적용 서체</span><strong>부산단디고딕B</strong></li>
+            </ul>
+          </div>
+
+          <div class="pdf-actions">
+            <a href="./assets/summary.pdf" download="코카콜라_가족운동회_요약.pdf" class="btn btn-red" style="width: 100%;">
+              요약 PDF 다운로드
+            </a>
+            <button type="button" class="btn btn-outline-dark" id="previewPdfBtn" style="width: 100%;">
+              웹에서 PDF 미리보기
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family: var(--font-display); color: var(--surface-white);">코카콜라 코리아 임직원 가족 운동회 — 안티그래비티 입문 실습 웹 대시보드</strong>
+        <div style="margin-top: 4px;">본 페이지의 행사 일시·장소명·견적은 교육용 가상 데이터이며, Design.md 컬러 및 부산단디고딕B 타이포그래피 시스템을 적용했습니다.</div>
+      </div>
+      <div>
+        <a href="#top" class="btn btn-outline-white" style="padding: 7px 14px; font-size: 12.5px;">맨 위로 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Intro Poster Popup Modal (포스터_직원안내_1차_160명.png) -->
+  <div class="modal-backdrop" id="introPopupBackdrop" role="dialog" aria-modal="true" aria-labelledby="introPopupTitle">
+    <div class="modal-box intro-popup-box">
+      <div class="modal-header">
+        <strong id="introPopupTitle">직원 안내 포스터 (1차 · 160명 기준)</strong>
+        <button type="button" class="modal-close" id="introPopupCloseX">닫기 ✕</button>
+      </div>
+      <div class="intro-popup-body">
+        <img src="./assets/poster_160.png" alt="코카콜라 코리아 임직원 가족 운동회 직원 안내 포스터 1차 160명" />
+      </div>
+      <div class="intro-popup-footer">
+        <label class="intro-popup-skip">
+          <input type="checkbox" id="introPopupHideToday" />
+          오늘 하루 보지 않기
+        </label>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="./apply.html" class="btn btn-red" style="padding: 8px 14px; font-size: 13px;">신청하기</a>
+          <a href="./directions.html" class="btn btn-charcoal" style="padding: 8px 14px; font-size: 13px;">오시는 길</a>
+          <button type="button" class="btn btn-outline-dark" id="introPopupCloseBtn" style="padding: 8px 14px; font-size: 13px;">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox / PDF Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong id="modalTitle">미리보기</strong>
+        <button type="button" class="modal-close" id="modalCloseBtn">닫기 ✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

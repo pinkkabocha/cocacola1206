@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오시는 길 · 리버사이드 체육센터 | 코카콜라 코리아 임직원 가족 운동회</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .sub-hero {
+      padding: 46px 0 84px;
+    }
+    .sub-hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .dir-video-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .svg-map-frame {
+      background: var(--surface-white);
+      border: 1px solid var(--border-neutral);
+      border-top: 4px solid var(--brand-red);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .svg-map-head {
+      padding: 14px 18px;
+      background: var(--ink-charcoal);
+      color: var(--surface-white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 14px;
+    }
+    .svg-map-body {
+      padding: 12px;
+      background: #FCF9F8;
+    }
+    .route-path {
+      fill: none;
+      stroke: #D3CFCE;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.25s ease, stroke-width 0.25s ease, opacity 0.25s ease;
+      opacity: 0.45;
+    }
+    .route-path.active {
+      stroke: #CF342B;
+      stroke-width: 7;
+      stroke-dasharray: 12 8;
+      opacity: 1;
+      animation: dashFlow 1.2s linear infinite;
+    }
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -40;
+      }
+    }
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .step-card {
+      background: var(--surface-blush);
+      border: 1px solid var(--border-neutral);
+      border-left: 4px solid var(--brand-red);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+    }
+    .step-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      margin-bottom: 3px;
+    }
+    .step-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: #4a4242;
+    }
+    .addr-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface-blush);
+      border: 1px solid var(--border-neutral);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-top: 22px;
+    }
+    @media (max-width: 960px) {
+      .dir-video-grid,
+      .map-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-mark">
+        <span class="brand-badge">COCA-COLA KOREA</span>
+        <span class="brand-title">임직원 가족 운동회</span>
+      </a>
+      <nav class="nav-links" aria-label="페이지 이동">
+        <a href="./index.html">인트로 · 대시보드</a>
+        <a href="./apply.html">신청하기</a>
+        <a href="./directions.html" class="active">오시는 길</a>
+      </nav>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <a href="./apply.html" class="btn btn-red" style="padding: 8px 14px;">신청하기</a>
+        <a href="./assets/summary.pdf" download="코카콜라_가족운동회_요약.pdf" class="btn btn-outline-dark" style="padding: 8px 14px;">요약 PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sub Hero -->
+  <section class="hero sub-hero">
+    <div class="hero-edge-tab" aria-hidden="true"></div>
+    <div class="sub-hero-inner">
+      <div>
+        <span class="hero-kicker">VENUE A · RIVERSIDE SPORTS CENTER (가상 장소)</span>
+        <h1 class="hero-title" style="font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 10px;">리버사이드 체육센터 오시는 길</h1>
+        <p class="hero-subtitle" style="margin-bottom: 0;">
+          10초 장소 소개 모션영상과 교통수단별 인터랙티브 가상 약도로 행사장 동선을 미리 확인하세요.
+        </p>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="./index.html" class="btn btn-outline-white">← 인트로 돌아가기</a>
+        <a href="./apply.html" class="btn btn-white">참가 신청하기 →</a>
+      </div>
+    </div>
+    <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,48 C320,124 640,-8 1040,56 C1220,85 1350,74 1440,52 L1440,120 L0,120 Z" fill="#FFFEFF" />
+    </svg>
+  </section>
+
+  <div class="dual-bar" aria-hidden="true">
+    <div class="dual-bar-red"></div>
+    <div class="dual-bar-charcoal"></div>
+  </div>
+
+  <!-- Section 1: 10-Second Venue Motion Graphic Video -->
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">01 · 10-SECOND VENUE MOTION GRAPHIC</div>
+          <h2 class="section-title">리버사이드 체육센터 10초 소개 모션영상</h2>
+          <p class="section-desc">우천 시 200명 실내 수용 · 170석 식사 라운지 · 역 도보 12분 접근성을 10초 모션 그래픽으로 만나보세요.</p>
+        </div>
+      </div>
+
+      <div class="dir-video-grid">
+        <div class="video-shell">
+          <video id="venueVideo" controls autoplay muted loop playsinline preload="auto">
+            <source src="./assets/riverside_intro.mp4" type="video/mp4" />
+            브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+          </video>
+          <div class="video-controls-bar">
+            <div class="video-caption">
+              <strong>riverside_intro.mp4</strong> · 10초 HD 모션 그래픽 (가상 장소 소개)
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn btn-red" id="venuePlayBtn" style="padding: 6px 14px; font-size: 12.5px;">재생 / 일시정지</button>
+              <button type="button" class="btn btn-outline-white" id="venueReplayBtn" style="padding: 6px 14px; font-size: 12.5px;">처음부터 보기</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pdf-hub-card">
+          <div>
+            <span class="tag tag-red">A안 · 최종 선정 시설</span>
+            <h3>리버사이드 체육센터<br />핵심 시설 스펙</h3>
+            <ul class="pdf-spec-list">
+              <li><span>실외 주경기장</span><strong>최대 250명</strong></li>
+              <li><span>우천 실내 체육관</span><strong>최대 200명 (여유 +20)</strong></li>
+              <li><span>동시 식사 라운지</span><strong>170석 (2회차 90명×2)</strong></li>
+              <li><span>대중교통 접근</span><strong>리버사이드역 도보 12분</strong></li>
+              <li><span>주차 공간 (가상)</span><strong>지상·지하 80면 무료</strong></li>
+            </ul>
+          </div>
+          <a href="./apply.html" class="btn btn-red" style="width: 100%;">가족 운동회 참가 신청하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Virtual Route Map -->
+  <section class="section">
+    <div class="section-edge-tab" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">02 · INTERACTIVE VIRTUAL ROUTE MAP</div>
+          <h2 class="section-title">교통수단별 찾아오시는 길 (가상 안내도)</h2>
+          <p class="section-desc">아래 탭을 선택하면 가상 약도 위에 이동 경로와 단계별 안내가 표시됩니다.</p>
+        </div>
+        <div class="tab-group" id="routeTabGroup">
+          <button class="tab-btn active" data-route="walk">지하철 + 도보 (12분)</button>
+          <button class="tab-btn" data-route="shuttle">사내 셔틀버스 (5분)</button>
+          <button class="tab-btn" data-route="car">자가용 · 주차장</button>
+          <button class="tab-btn" data-route="rain">우천 시 실내 직행</button>
+        </div>
+      </div>
+
+      <div class="map-grid">
+        <!-- Interactive SVG Map -->
+        <div class="svg-map-frame">
+          <div class="svg-map-head">
+            <span>리버사이드 체육센터 주변 가상 약도</span>
+            <span class="tag tag-red" id="mapRouteBadge">추천 · 도보 12분 (850m)</span>
+          </div>
+          <div class="svg-map-body">
+            <svg viewBox="0 0 760 440" width="100%" aria-label="리버사이드 체육센터 가상 약도">
+              <!-- River Band -->
+              <path d="M0,365 C180,330 340,405 560,365 C650,348 710,355 760,345 L760,440 L0,440 Z" fill="#F7E0E0" />
+              <text x="580" y="408" fill="#9F3932" font-size="14" font-weight="700" font-family="sans-serif">리버사이드 강변 수변공원</text>
+
+              <!-- Roads -->
+              <line x1="40" y1="120" x2="720" y2="120" stroke="#E5E0DF" stroke-width="26" />
+              <line x1="110" y1="30" x2="110" y2="335" stroke="#E5E0DF" stroke-width="22" />
+              <line x1="510" y1="30" x2="510" y2="335" stroke="#E5E0DF" stroke-width="22" />
+              <path d="M110,320 Q320,285 510,305 L620,265" fill="none" stroke="#EFEAEA" stroke-width="18" stroke-linecap="round" />
+
+              <!-- Route Paths -->
+              <!-- Walk Route: Station -> Riverside Trail -> Center Main Gate -->
+              <path id="path-walk" class="route-path active" d="M110,135 L110,315 Q310,285 510,305 L595,255" />
+              <!-- Shuttle Route: Station -> Riverside Blvd -> Center Drop-off -->
+              <path id="path-shuttle" class="route-path" d="M125,120 L510,120 L510,210 L585,210" />
+              <!-- Car Route: Highway North -> Blvd -> Parking Lot -->
+              <path id="path-car" class="route-path" d="M360,32 L360,120 L510,120 L510,295 L565,295" />
+              <!-- Rain Route: Station/Shuttle -> Covered Canopy -> Indoor Gym -->
+              <path id="path-rain" class="route-path" d="M125,120 L510,120 L510,175 L645,175" />
+
+              <!-- Station Box -->
+              <rect x="44" y="84" width="132" height="58" rx="6" fill="#272222" />
+              <text x="110" y="109" text-anchor="middle" fill="#FFFEFF" font-size="14" font-weight="700">리버사이드역</text>
+              <text x="110" y="128" text-anchor="middle" fill="#D58D8C" font-size="11.5">2번 출구 · 셔틀 승차</text>
+
+              <!-- Trail Marker -->
+              <rect x="248" y="254" width="144" height="32" rx="4" fill="#FFFEFF" stroke="#D3CFCE" />
+              <text x="320" y="275" text-anchor="middle" fill="#272222" font-size="12" font-weight="700">강변 산책로 (850m)</text>
+
+              <!-- Highway North Marker -->
+              <rect x="292" y="22" width="136" height="30" rx="4" fill="#F9F4F4" stroke="#D3CFCE" />
+              <text x="360" y="42" text-anchor="middle" fill="#272222" font-size="11.5" font-weight="700">강변대로 IC 진입</text>
+
+              <!-- Venue Complex -->
+              <rect x="556" y="126" width="176" height="196" rx="8" fill="#FFFEFF" stroke="#CF342B" stroke-width="3" />
+              <rect x="556" y="126" width="176" height="32" rx="5" fill="#CF342B" />
+              <text x="644" y="147" text-anchor="middle" fill="#FFFEFF" font-size="13.5" font-weight="700">리버사이드 체육센터</text>
+
+              <!-- Indoor Gym -->
+              <rect x="570" y="168" width="148" height="42" rx="4" fill="#272222" />
+              <text x="644" y="187" text-anchor="middle" fill="#FFFEFF" font-size="12" font-weight="700">실내 체육관 (200명)</text>
+              <text x="644" y="202" text-anchor="middle" fill="#F7E0E0" font-size="10.5">우천 시 직행 출입구</text>
+
+              <!-- Outdoor Field -->
+              <rect x="570" y="218" width="148" height="42" rx="4" fill="#F7E0E0" stroke="#CF342B" />
+              <text x="644" y="237" text-anchor="middle" fill="#CF342B" font-size="12" font-weight="700">실외 주경기장 (250명)</text>
+              <text x="644" y="252" text-anchor="middle" fill="#272222" font-size="10.5">접수처 · 4팀 순환존</text>
+
+              <!-- Dining & Parking -->
+              <rect x="570" y="268" width="70" height="42" rx="4" fill="#F9F4F4" stroke="#D3CFCE" />
+              <text x="605" y="287" text-anchor="middle" fill="#272222" font-size="11" font-weight="700">주차장</text>
+              <text x="605" y="302" text-anchor="middle" fill="#A38C8B" font-size="10">80면</text>
+
+              <rect x="648" y="268" width="70" height="42" rx="4" fill="#F9F4F4" stroke="#D3CFCE" />
+              <text x="683" y="287" text-anchor="middle" fill="#272222" font-size="11" font-weight="700">식당</text>
+              <text x="683" y="302" text-anchor="middle" fill="#CF342B" font-size="10">170석</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Guide -->
+        <div class="panel panel-charcoal-top">
+          <h3 class="panel-title">
+            <span id="routeTitle">지하철 + 도보 이동 안내</span>
+            <span class="tag tag-dark" id="routeTimeTag">약 12분 소요</span>
+          </h3>
+          <p id="routeLead" style="font-size: 14px; color: #564d4d; margin: 0;">
+            유모차와 아동 동반 가족도 안전하게 걸을 수 있는 평탄한 강변 산책로 코스입니다.
+          </p>
+          <div class="step-list" id="routeStepsWrap"></div>
+        </div>
+      </div>
+
+      <!-- Virtual Address Strip -->
+      <div class="addr-strip">
+        <div>
+          <span class="tag tag-rose" style="margin-right: 8px;">가상 주소</span>
+          <strong id="virtualAddress" style="font-family: var(--font-display); font-size: 15px;">서울특별시 강변구 리버사이드로 160, 리버사이드 체육센터 (교육용 가상 주소)</strong>
+        </div>
+        <button type="button" class="btn btn-charcoal" id="copyAddrBtn" style="padding: 8px 16px;">가상 주소 복사</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family: var(--font-display); color: var(--surface-white);">코카콜라 코리아 임직원 가족 운동회 — 오시는 길 안내</strong>
+        <div style="margin-top: 4px;">본 페이지의 장소명(리버사이드 체육센터), 역명, 셔틀·주차 안내는 안티그래비티 교육용 가상 데이터입니다.</div>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <a href="./index.html" class="btn btn-outline-white" style="padding: 7px 14px; font-size: 12.5px;">메인 대시보드</a>
+        <a href="./apply.html" class="btn btn-red" style="padding: 7px 14px; font-size: 12.5px;">참가 신청하기</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      // Video controls
+      const venueVideo = document.getElementById('venueVideo');
+      document.getElementById('venuePlayBtn').addEventListener('click', () => {
+        if (venueVideo.paused) venueVideo.play();
+        else venueVideo.pause();
+      });
+      document.getElementById('venueReplayBtn').addEventListener('click', () => {
+        venueVideo.currentTime = 0;
+        venueVideo.play();
+      });
+
+      // Route tabs
+      const ROUTES = {
+        walk: {
+          badge: '추천 · 도보 12분 (850m)',
+          title: '지하철 + 도보 이동 안내',
+          time: '약 12분 소요',
+          lead: '유모차와 아동 동반 가족도 안전하게 걸을 수 있는 평탄한 강변 산책로 코스입니다.',
+          steps: [
+            ['1단계 · 리버사이드역 2번 출구', '지하철 리버사이드역 2번 출구로 나와 강변 방향 직진(200m)합니다.'],
+            ['2단계 · 강변 산책로 진입', '수변공원 표지판을 따라 붉은색 안내 리본이 부착된 산책로로 650m 이동합니다.'],
+            ['3단계 · 체육센터 정문 접수처', '오전 09:30부터 정문 부스에서 출석 확인 및 팀별 색상 스티커를 수령합니다.'],
+          ],
+        },
+        shuttle: {
+          badge: '가상 셔틀 · 5분 직통',
+          title: '사내 셔틀버스 이용 안내 (가상)',
+          time: '약 5분 소요',
+          lead: '행사 당일 오전 09:00 ~ 10:00 사이 리버사이드역 2번 출구 앞에서 10분 간격으로 순환 운행합니다.',
+          steps: [
+            ['1단계 · 2번 출구 셔틀 승차장', '코카콜라 가족 운동회 피켓을 든 안내 스태프 앞에서 탑승합니다.'],
+            ['2단계 · 리버사이드대로 직통 이동', '신호 대기 포함 약 5분 만에 체육센터 정문 하차 구역에 도착합니다.'],
+            ['3단계 · 귀가 셔틀 운행', '14:00 행사 종료 후 14:10 ~ 14:40 사이 역 방면 복귀 셔틀이 운행됩니다.'],
+          ],
+        },
+        car: {
+          badge: '자가용 · 무료 80면',
+          title: '자가용 및 주차장 이용 안내',
+          time: 'IC에서 약 6분',
+          lead: '강변대로 IC에서 진출 후 리버사이드 체육센터 전용 주차장(지상·지하 80면)을 무료 이용할 수 있습니다.',
+          steps: [
+            ['1단계 · 내비게이션 검색 (가상)', '목적지에 "리버사이드 체육센터 주차장"을 입력해 강변대로 방면으로 진입합니다.'],
+            ['2단계 · 무료 주차 등록', '입차 후 정문 접수처에서 차량번호를 등록하면 종일 무료 주차가 적용됩니다.'],
+            ['3단계 · 만차 시 안내', '주차장 혼잡 시 인근 강변 공영주차장(도보 4분) 이용을 안내해 드립니다.'],
+          ],
+        },
+        rain: {
+          badge: '우천 대응 · 실내 200명',
+          title: '우천 시 실내 체육관 직행 동선',
+          time: '전원 실내 수용',
+          lead: '당일 비가 올 경우 야외 주경기장 대신 동일 시설 내 실내 체육관(정원 200명)으로 즉시 전환 운영합니다.',
+          steps: [
+            ['1단계 · 셔틀·하차 구역 지붕 통로', '정문 셔틀 하차장에서 캐노피 연결 통로를 통해 비를 맞지 않고 이동합니다.'],
+            ['2단계 · 실내 체육관 로비 접수', '실내 체육관 1층 로비에서 출석 확인, 우산 보관 및 팀 배정을 진행합니다.'],
+            ['3단계 · 실내 코트 4팀 순환 & 2회차 식사', '모든 순환 종목과 점심(1·2회차 90명씩)이 실내에서 안전하게 진행됩니다.'],
+          ],
+        },
+      };
+
+      function renderRoute(key) {
+        const d = ROUTES[key];
+        document.getElementById('mapRouteBadge').textContent = d.badge;
+        document.getElementById('routeTitle').textContent = d.title;
+        document.getElementById('routeTimeTag').textContent = d.time;
+        document.getElementById('routeLead').textContent = d.lead;
+        document.getElementById('routeStepsWrap').innerHTML = d.steps
+          .map(([t, p]) => `<div class="step-card"><strong>${t}</strong><p>${p}</p></div>`)
+          .join('');
+
+        document.querySelectorAll('.route-path').forEach((path) => {
+          path.classList.toggle('active', path.id === `path-${key}`);
+        });
+      }
+
+      document.querySelectorAll('#routeTabGroup .tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#routeTabGroup .tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          renderRoute(btn.dataset.route);
+        });
+      });
+
+      document.getElementById('copyAddrBtn').addEventListener('click', () => {
+        const text = document.getElementById('virtualAddress').textContent;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => {
+            const btn = document.getElementById('copyAddrBtn');
+            btn.textContent = '복사 완료 ✓';
+            setTimeout(() => (btn.textContent = '가상 주소 복사'), 1800);
+          });
+        }
+      });
+
+      renderRoute('walk');
+    })();
+  </script>
+</body>
+</html>
