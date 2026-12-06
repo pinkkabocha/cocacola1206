@@ -748,6 +748,8 @@ input[type="range"] {
   font-size: 11.5px;
   padding: 3px 8px;
   border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .tag-red {
